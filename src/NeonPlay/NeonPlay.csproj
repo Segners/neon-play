@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <PlatformTarget>x64</PlatformTarget>
+    <Platforms>x64</Platforms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <AssemblyName>NeonPlay</AssemblyName>
+    <RootNamespace>NeonPlay</RootNamespace>
+    <ApplicationIcon>Assets\neonplay.ico</ApplicationIcon>
+    <Version>2.1.0</Version>
+    <Product>Neon Play</Product>
+    <Description>Neon Play - Next-Gen Steam Remote Play Together Suite</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Using Remove="System.Drawing" />
+    <Using Remove="System.Windows.Forms" />
+    <Resource Include="Assets\neonplay.png" />
+    <Resource Include="Assets\neonplay.ico" />
+  </ItemGroup>
+
+</Project>

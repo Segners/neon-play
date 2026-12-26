@@ -1,0 +1,34 @@
+name: Build Neon Play (Windows x64)
+
+on:
+  push:
+    branches: [ main, master ]
+    tags: [ 'v*' ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-win64:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Publish Neon Play (Release win-x64)
+        run: dotnet publish src/NeonPlay/NeonPlay.csproj -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true -o publish/NeonPlay
+
+      - name: Package ZIP artifact
+        shell: pwsh
+        run: Compress-Archive -Path publish/NeonPlay/* -DestinationPath NeonPlay-win-x64.zip
+
+      - name: Upload Build Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: NeonPlay-win-x64
+          path: NeonPlay-win-x64.zip

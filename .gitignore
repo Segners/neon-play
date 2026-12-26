@@ -1,0 +1,24 @@
+# .NET / Visual Studio build outputs
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Local compiled output & local convenience batch launcher
+/NeonPlay/
+/publish/
+/dist/
+Lancer Neon Play.bat
+
+# OS & temporary files
+Thumbs.db
+.DS_Store
+*.log
+steam_appid.txt
